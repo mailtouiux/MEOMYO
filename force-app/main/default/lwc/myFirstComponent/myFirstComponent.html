@@ -1,0 +1,136 @@
+<template>
+  <article class="slds-card support-case">
+    <header class="slds-card__header support-case__header slds-m-bottom_large">
+      <h1 class="slds-text-heading_large support-case__title">Log a Support Case</h1>
+      <p class="slds-text-body_regular support-case__subtitle">We're here to help resolve your issues</p>
+    </header>
+
+    <div class="slds-card__body slds-card__body_inner">
+      <section class="slds-notify slds-theme_info support-case__info slds-m-bottom_large" role="status">
+        <div class="support-case__info-inner">
+          <lightning-icon
+            class="info-icon"
+            icon-name="utility:info"
+            size="x-small"
+            alternative-text="Information"
+          ></lightning-icon>
+          <p class="support-case__info-text">Our team usually resolves support cases within 2–3 days.</p>
+        </div>
+      </section>
+
+      <section class="slds-form-element slds-m-bottom_large">
+        <label class="slds-form-element__label" for="related-request">
+          <span>Related Request</span>
+          <span class="section-optional"> (Optional)</span>
+        </label>
+        <lightning-input
+          data-id="related-request"
+          type="search"
+          variant="label-hidden"
+          label="Related request"
+          placeholder="Search request number or applicant name"
+          class="brand-search"
+        ></lightning-input>
+        <p class="slds-form-element__help helper-text">
+          Linking a request helps our team resolve your case faster and provides better context for support.
+        </p>
+      </section>
+
+      <section class="slds-m-bottom_large">
+        <p class="slds-form-element__label section-label--block">Select case type</p>
+        <div class="slds-grid slds-gutters_medium slds-wrap case-type-grid">
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <button class="case-type case-type--selected" type="button" aria-pressed="true">
+              <lightning-icon
+                class="case-type__icon case-type__icon--on-color"
+                icon-name="utility:warning"
+                size="small"
+                alternative-text="Complaint"
+              ></lightning-icon>
+              <p class="case-type__title">Complaint</p>
+              <p class="case-type__subtitle">Report service issues or concerns</p>
+            </button>
+          </div>
+
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <button class="case-type" type="button" aria-pressed="false">
+              <lightning-icon
+                class="case-type__icon"
+                icon-name="utility:question"
+                size="small"
+                alternative-text="Query"
+              ></lightning-icon>
+              <p class="case-type__title">Query</p>
+              <p class="case-type__subtitle">Ask a question about services</p>
+            </button>
+          </div>
+
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <button class="case-type" type="button" aria-pressed="false">
+              <lightning-icon
+                class="case-type__icon"
+                icon-name="utility:moneybag"
+                size="small"
+                alternative-text="Refund"
+              ></lightning-icon>
+              <p class="case-type__title">Refund</p>
+              <p class="case-type__subtitle">Request payment refunds</p>
+            </button>
+          </div>
+
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <button class="case-type" type="button" aria-pressed="false">
+              <lightning-icon
+                class="case-type__icon"
+                icon-name="utility:chat"
+                size="small"
+                alternative-text="General"
+              ></lightning-icon>
+              <p class="case-type__title">General</p>
+              <p class="case-type__subtitle">General inquiries and feedback</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slds-form-element slds-m-bottom_large">
+        <label class="slds-form-element__label" for="issue-description">
+          <span>Issue Description</span>
+        </label>
+        <lightning-textarea
+          data-id="issue-description"
+          variant="label-hidden"
+          label="Issue description"
+          placeholder="Please provide detailed information about your issue including: • What happened • When it occurred • Steps you've already taken • Any error messages received."
+          class="brand-textarea"
+        ></lightning-textarea>
+      </section>
+
+      <section class="slds-form-element slds-m-bottom_large">
+        <p class="slds-form-element__label">
+          <span>Attachments</span>
+          <span class="section-optional"> (Optional)</span>
+        </p>
+        <div class="slds-box slds-theme_shade attachment-drop">
+          <c-brand-button label="Upload File" variant="primary" size="small"></c-brand-button>
+          <span class="slds-m-left_medium slds-text-color_weak">or drop files here</span>
+        </div>
+      </section>
+    </div>
+
+    <footer class="slds-card__footer support-case__footer">
+      <c-brand-button
+        label="Cancel"
+        variant="secondary"
+        size="large"
+        onclick={handleCancel}
+      ></c-brand-button>
+      <c-brand-button
+        label="Submit Case"
+        variant="primary"
+        size="large"
+        onclick={handleSubmit}
+      ></c-brand-button>
+    </footer>
+  </article>
+</template>

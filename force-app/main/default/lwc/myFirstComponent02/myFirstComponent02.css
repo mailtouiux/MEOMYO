@@ -1,0 +1,473 @@
+/* Delivery Operations dashboard — SLDS-aligned.
+   - All colour comes from --brand-* tokens (loaded via loadStyle in JS).
+   - SLDS classes (slds-button, slds-badge, slds-table, slds-card)
+     are themed automatically by --slds-c-* hooks set on :root in
+     brandTokens.css; nothing here overrides SLDS internals.
+   - This file only adds layout (sidebar grid, sticky pinned cols,
+     density tweaks) that SLDS does not provide. */
+
+:host {
+  display: block;
+  height: 100vh;
+  font-family: var(--brand-font-family, 'Inter', sans-serif);
+  font-size: 13px;
+  color: var(--brand-text-on-surface, #1c1c1e);
+  background: var(--brand-surface-white, #ffffff);
+  overflow: hidden;
+
+  /* Per-component SLDS hook tweaks for compact dashboard density */
+  --slds-c-button-spacing-block-start: var(--brand-space-1, 4px);
+  --slds-c-button-spacing-block-end: var(--brand-space-1, 4px);
+  --slds-c-button-spacing-inline-start: var(--brand-space-3, 12px);
+  --slds-c-button-spacing-inline-end: var(--brand-space-3, 12px);
+}
+
+/* ── APP SHELL ───────────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  height: 100%;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--brand-space-3, 12px) 0;
+  gap: var(--brand-space-1, 4px);
+  border-right: 1px solid var(--brand-border, #ECECEC);
+  background: var(--brand-surface-shade, #f5f4f8);
+}
+
+.sb-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--brand-radius-md, 8px);
+  overflow: hidden;
+  margin-bottom: var(--brand-space-2, 8px);
+  background: var(--brand-primary, #008B95);
+  color: var(--brand-text-on-color, #FFFFFF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--brand-font-weight-bold, 700);
+  font-size: 14px;
+}
+
+.sb-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--brand-radius-md, 8px);
+  cursor: pointer;
+  transition: background 0.15s;
+
+  /* Force decorative SVGs to inherit brand muted text colour */
+  --slds-c-icon-color-foreground-default: var(--brand-text-on-surface-secondary, #4E4E4E);
+}
+.sb-icon:hover  { background: var(--brand-surface-shade, #f5f4f8); }
+.sb-icon.active {
+  background: var(--brand-primary-pressed, #D9EEEF);
+  --slds-c-icon-color-foreground-default: var(--brand-primary, #008B95);
+}
+
+.sb-dot {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #E53935;
+}
+
+.sb-sep {
+  width: 28px;
+  height: 1px;
+  background: var(--brand-border, #ECECEC);
+  margin: var(--brand-space-1, 4px) 0;
+}
+
+.sb-bot { margin-top: auto; }
+
+/* ── MAIN ────────────────────────────────────────────────── */
+.main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* ── PAGE HEADER ─────────────────────────────────────────── */
+.ph {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--brand-space-5, 20px);
+  height: 48px;
+  border-bottom: 1px solid var(--brand-border, #ECECEC);
+  flex-shrink: 0;
+}
+
+.ph-title {
+  font-size: 15px;
+  font-weight: var(--brand-font-weight-semibold, 600);
+  flex: 1;
+  color: var(--brand-text-on-surface, #1c1c1e);
+}
+
+.ph-right {
+  display: flex;
+  align-items: center;
+  gap: var(--brand-space-3, 12px);
+}
+
+.ph-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand-surface-shade, #f5f4f8);
+  border: 1px solid var(--brand-border, #ECECEC);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--brand-text-on-surface-secondary, #4E4E4E);
+  cursor: text;
+
+  --slds-c-icon-color-foreground-default: var(--brand-text-on-surface-secondary, #4E4E4E);
+}
+
+.ph-bell {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--brand-radius-md, 8px);
+  cursor: pointer;
+}
+.ph-bell:hover { background: var(--brand-surface-shade, #f5f4f8); }
+
+.ph-bell-dot {
+  position: absolute;
+  top: 5px; right: 5px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #E53935;
+}
+
+/* ── TOOLBAR ─────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--brand-space-2, 8px) var(--brand-space-4, 16px);
+  border-bottom: 1px solid var(--brand-border, #ECECEC);
+  flex-shrink: 0;
+}
+
+/* Compact-density override for slds-button inside the toolbar.
+   We only adjust spacing — colours come from SLDS hooks. */
+.toolbar .slds-button {
+  --slds-c-button-spacing-block-start: 5px;
+  --slds-c-button-spacing-block-end: 5px;
+  --slds-c-button-spacing-inline-start: 10px;
+  --slds-c-button-spacing-inline-end: 10px;
+  font-size: 12px;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.t-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--brand-border, #ECECEC);
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--brand-text-on-surface-secondary, #4E4E4E);
+
+  --slds-c-icon-color-foreground-default: var(--brand-text-on-surface-secondary, #4E4E4E);
+}
+.t-group b { color: var(--brand-text-on-surface, #1c1c1e); font-weight: var(--brand-font-weight-semibold, 600); }
+
+.t-spacer { flex: 1; }
+
+.t-density {
+  display: flex;
+  border: 1px solid var(--brand-border, #ECECEC);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.t-d {
+  padding: 5px 10px;
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--brand-text-on-surface-secondary, #4E4E4E);
+}
+.t-d.active {
+  background: var(--brand-primary, #008B95);
+  color: var(--brand-text-on-color, #FFFFFF);
+  font-weight: var(--brand-font-weight-medium, 500);
+}
+
+/* ── META BAR ────────────────────────────────────────────── */
+.meta {
+  padding: 6px var(--brand-space-4, 16px);
+  font-size: 12px;
+  color: var(--brand-text-on-surface-secondary, #4E4E4E);
+  border-bottom: 1px solid var(--brand-border, #ECECEC);
+  flex-shrink: 0;
+}
+.meta b   { color: var(--brand-text-on-surface, #1c1c1e); font-weight: var(--brand-font-weight-semibold, 600); }
+.meta-sep { margin: 0 6px; }
+
+/* ── TABLE WRAPPER ───────────────────────────────────────── */
+.tbl-wrap {
+  overflow: auto;
+  flex: 1;
+  position: relative;
+}
+
+/* SLDS table layered with compact density. We rely on:
+   - .slds-table for base typography & spacing
+   - .slds-table_cell-buffer for padding
+   - .slds-table_bordered for row dividers */
+.slds-table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: 12px;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--brand-surface-white, #ffffff);
+}
+
+th, td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--brand-border, #ECECEC);
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  font-weight: var(--brand-font-weight-medium, 500);
+  color: var(--brand-text-on-surface-secondary, #4E4E4E);
+  background: var(--brand-surface-white, #ffffff);
+  border-bottom: 2px solid var(--brand-border, #ECECEC);
+  user-select: none;
+}
+
+tr:hover td { background: var(--brand-surface-shade, #f5f4f8); }
+
+/* ── PINNED COLUMNS ──────────────────────────────────────── */
+.pin-l {
+  position: sticky;
+  background: var(--brand-surface-white, #ffffff);
+  z-index: 5;
+}
+.pin-r {
+  position: sticky;
+  right: 0;
+  background: var(--brand-surface-white, #ffffff);
+  z-index: 5;
+}
+
+.pin-cb { left: 0;     min-width: 36px;  width: 36px; }
+.pin-1  { left: 36px;  min-width: 100px; }
+.pin-2  { left: 136px; min-width: 100px; }
+.pin-3  { left: 236px; min-width: 100px; }
+.pin-4  { left: 336px; min-width: 90px;  }
+
+thead .pin-l,
+thead .pin-r { z-index: 15; }
+
+tr:hover .pin-l,
+tr:hover .pin-r { background: var(--brand-surface-shade, #f5f4f8); }
+
+/* ── GROUP ROWS ──────────────────────────────────────────── */
+.gr-div td {
+  background: var(--brand-surface-shade, #f5f4f8);
+  font-weight: var(--brand-font-weight-semibold, 600);
+  font-size: 12px;
+  color: var(--brand-text-on-surface, #1c1c1e);
+}
+.gr-div:hover td { background: var(--brand-border, #ECECEC); }
+
+.gr-sub td {
+  background: var(--brand-surface-shade, #f5f4f8);
+  font-weight: var(--brand-font-weight-medium, 500);
+  font-size: 11.5px;
+  padding-left: 24px;
+}
+
+.gr-chev   { font-size: 9px; margin-right: 6px; color: var(--brand-text-on-surface-secondary, #4E4E4E); }
+.gr-count  { font-weight: var(--brand-font-weight-regular, 400); color: var(--brand-text-on-surface-secondary, #4E4E4E); margin-left: 6px; font-size: 11.5px; }
+
+/* ── SELECTED ROW ────────────────────────────────────────── */
+.row-sel td,
+.row-sel .pin-l,
+.row-sel .pin-r {
+  background: var(--brand-primary-pressed, #D9EEEF) !important;
+}
+
+/* ── SLDS BADGE COLOUR OVERRIDES VIA HOOKS ──
+   slds-badge themes are styled by --slds-c-badge-* hooks. We
+   define a few brand-specific badge classes for status/SLA. */
+.slds-badge {
+  --slds-c-badge-radius-border: var(--brand-radius-pill, 9999px);
+  font-weight: var(--brand-font-weight-medium, 500);
+}
+
+.slds-badge_inverse {
+  --slds-c-badge-color-background: var(--brand-primary, #008B95);
+  --slds-c-badge-text-color: var(--brand-text-on-color, #FFFFFF);
+}
+
+/* SLA cell text */
+.sla-breached-t { color: #C62828; font-weight: var(--brand-font-weight-medium, 500); }
+.sla-atrisk-t   { color: #E65100; font-weight: var(--brand-font-weight-medium, 500); }
+.sla-ontime-t   { color: #1A6E40; }
+
+/* ── CELL STYLES ─────────────────────────────────────────── */
+.cell-link {
+  color: var(--brand-primary, #008B95);
+  font-weight: var(--brand-font-weight-medium, 500);
+  cursor: pointer;
+  text-decoration: none;
+}
+.cell-link:hover { text-decoration: underline; }
+
+.cell-ref { color: var(--brand-text-on-surface-secondary, #4E4E4E); font-size: 11.5px; }
+
+.cell-muted { color: var(--brand-text-muted, #6B7280); }
+
+.mono {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11.5px;
+}
+
+/* ── ACTIONS ─────────────────────────────────────────────── */
+.act-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--brand-space-1, 4px);
+}
+
+.act-icon {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--brand-radius-sm, 4px);
+  cursor: pointer;
+  transition: background 0.12s;
+
+  --slds-c-icon-color-foreground-default: var(--brand-text-on-surface-secondary, #4E4E4E);
+}
+.act-icon:hover { background: var(--brand-surface-shade, #f5f4f8); }
+
+/* ── COMMENTS ────────────────────────────────────────────── */
+.comment-icon {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+  --slds-c-icon-color-foreground-default: var(--brand-text-on-surface-secondary, #4E4E4E);
+}
+
+.comment-badge {
+  position: absolute;
+  top: -4px; right: -6px;
+  background: #E53935;
+  color: var(--brand-text-on-color, #FFFFFF);
+  font-size: 9px;
+  font-weight: var(--brand-font-weight-bold, 700);
+  min-width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
+
+/* ── PAGINATION ──────────────────────────────────────────── */
+.pgn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--brand-space-2, 8px) var(--brand-space-4, 16px);
+  border-top: 1px solid var(--brand-border, #ECECEC);
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--brand-text-on-surface-secondary, #4E4E4E);
+}
+
+.pgn-info { display: flex; align-items: center; gap: var(--brand-space-3, 12px); }
+.pgn-rpp  { display: flex; align-items: center; gap: var(--brand-space-1, 4px); }
+.pgn-rpp-val { color: var(--brand-text-on-surface, #1c1c1e); font-weight: var(--brand-font-weight-semibold, 600); cursor: pointer; }
+
+.pgn-nav { display: flex; align-items: center; gap: 2px; }
+
+.pg {
+  min-width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--brand-text-on-surface, #1c1c1e);
+  transition: background 0.12s;
+}
+.pg:hover  { background: var(--brand-surface-shade, #f5f4f8); }
+.pg.active {
+  background: var(--brand-primary, #008B95);
+  color: var(--brand-text-on-color, #FFFFFF);
+  font-weight: var(--brand-font-weight-semibold, 600);
+}
+
+.pg-arr {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s;
+
+  --slds-c-icon-color-foreground-default: var(--brand-text-on-surface-secondary, #4E4E4E);
+}
+.pg-arr:hover { background: var(--brand-surface-shade, #f5f4f8); }
+
+.pg-dots {
+  min-width: 28px;
+  text-align: center;
+  color: var(--brand-text-on-surface-secondary, #4E4E4E);
+  letter-spacing: 1px;
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────── */
+.tbl-wrap::-webkit-scrollbar       { width: 6px; height: 6px; }
+.tbl-wrap::-webkit-scrollbar-track { background: transparent; }
+.tbl-wrap::-webkit-scrollbar-thumb { background: var(--brand-border, #ECECEC); border-radius: 3px; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}

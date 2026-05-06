@@ -1,0 +1,209 @@
+/* SLDS-aligned styles. We rely on:
+     - .slds-card / .slds-card__header / .slds-card__body / .slds-card__footer
+       for the page surface and section semantics.
+     - .slds-form-element / .slds-form-element__label / __help for form a11y.
+     - .slds-grid / .slds-gutters_medium / .slds-wrap for the card grid.
+     - .slds-text-heading_* / .slds-text-body_* for typography.
+     - lightning-input / lightning-textarea pick up brand colour
+       automatically through the SLDS hooks set on :root in
+       brandTokens.css — we do not override their internals.
+   Local rules below add only what SLDS does not provide:
+   the page max width, the case-type tile pattern, and
+   accent on the info banner. */
+
+:host {
+  display: block;
+}
+
+.support-case {
+  max-width: 1068px;
+  margin: 0 auto;
+  font-family: var(--brand-font-family, 'Inter', sans-serif);
+}
+
+.support-case__header {
+  border-bottom: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--brand-space-1, 4px);
+  padding: var(--brand-space-6, 32px);
+}
+
+.support-case__title {
+  margin: 0;
+  font-size: var(--brand-font-size-2xl, 32px);
+  font-weight: var(--brand-font-weight-regular, 400);
+  line-height: 40px;
+  color: var(--brand-text-on-surface, #111827);
+}
+
+.support-case__subtitle {
+  margin: 0;
+  color: var(--brand-text-muted, #6B7280);
+  font-size: var(--brand-font-size-base, 16px);
+  line-height: var(--brand-line-height-relaxed, 28px);
+}
+
+/* ── Info banner — small SLDS-themed strip ── */
+.support-case__info {
+  background: var(--brand-surface-info, #E4F0F9);
+  border-radius: var(--brand-radius-sm, 4px);
+  padding: var(--brand-space-4, 16px);
+}
+
+.support-case__info-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--brand-space-3, 12px);
+}
+
+.support-case__info-text {
+  margin: 0;
+  color: var(--brand-text-on-surface-secondary, #4E4E4E);
+  font-size: var(--brand-font-size-base, 16px);
+  line-height: var(--brand-line-height-tight, 20px);
+}
+
+.info-icon {
+  --slds-c-icon-color-foreground-default: var(--brand-primary, #008B95);
+  flex-shrink: 0;
+}
+
+/* Tighten the search input height to match Figma (56px) without
+   touching SLDS internals. The SLDS hooks set in brandTokens
+   handle border/focus colour. */
+.brand-search {
+  --slds-c-input-sizing-height: var(--brand-input-height, 56px);
+  --slds-c-input-spacing-horizontal-end: var(--brand-input-padding-x, 24px);
+  --slds-c-input-spacing-horizontal-start: var(--brand-input-padding-x, 24px);
+  display: block;
+}
+
+.brand-textarea {
+  --slds-c-textarea-spacing-horizontal-end: var(--brand-space-4, 16px);
+  --slds-c-textarea-spacing-horizontal-start: var(--brand-space-4, 16px);
+  --slds-c-textarea-spacing-vertical-end: var(--brand-space-3, 12px);
+  --slds-c-textarea-spacing-vertical-start: var(--brand-space-3, 12px);
+  display: block;
+}
+
+.helper-text {
+  font-size: var(--brand-font-size-sm, 14px);
+  color: var(--brand-text-muted, #6B7280);
+  margin: var(--brand-space-1, 4px) 0 0 0;
+  letter-spacing: -0.5px;
+}
+
+.section-label--block {
+  display: block;
+  margin: 0 0 var(--brand-space-3, 12px) 0;
+}
+
+.section-optional {
+  font-weight: var(--brand-font-weight-regular, 400);
+  color: var(--brand-text-muted, #6B7280);
+}
+
+/* ── Case type tiles — pressable tiles that reuse brand surface
+   tokens. Native <button> for keyboard + screen reader semantics. */
+.case-type {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 140px;
+  background: var(--brand-surface-white, #FFFFFF);
+  border: 1px solid var(--brand-primary, #008B95);
+  border-radius: var(--brand-radius-md, 8px);
+  padding: var(--brand-space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--brand-space-2, 8px);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+  font-family: inherit;
+}
+
+.case-type:hover {
+  background: var(--brand-control-primary-pressed, #D9EEEF);
+}
+
+.case-type:focus-visible {
+  outline: 2px solid var(--brand-primary, #008B95);
+  outline-offset: 2px;
+}
+
+.case-type--selected {
+  background: var(--brand-primary, #008B95);
+  border-color: var(--brand-primary, #008B95);
+  color: var(--brand-text-on-color, #FFFFFF);
+}
+
+.case-type--selected:hover {
+  background: var(--brand-primary-hover, #006B73);
+}
+
+.case-type__title {
+  margin: 0;
+  font-size: var(--brand-font-size-base, 16px);
+  font-weight: var(--brand-font-weight-medium, 500);
+  line-height: var(--brand-line-height-tight, 20px);
+  color: inherit;
+}
+
+.case-type__subtitle {
+  margin: 0;
+  font-size: var(--brand-font-size-sm, 14px);
+  font-weight: var(--brand-font-weight-regular, 400);
+  line-height: var(--brand-line-height-tight, 20px);
+  color: var(--brand-text-muted, #6B7280);
+  letter-spacing: -0.5px;
+}
+
+.case-type--selected .case-type__subtitle {
+  color: var(--brand-text-on-color, #FFFFFF);
+  opacity: 0.9;
+}
+
+.case-type__icon {
+  --slds-c-icon-color-foreground-default: var(--brand-primary, #008B95);
+}
+
+.case-type__icon--on-color {
+  --slds-c-icon-color-foreground-default: var(--brand-text-on-color, #FFFFFF);
+}
+
+/* ── Attachment + footer ── */
+.attachment-drop {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: var(--brand-space-4, 16px);
+}
+
+.support-case__footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--brand-space-5, 24px);
+  padding: var(--brand-space-5, 24px) var(--brand-space-6, 32px);
+  border-top: 1px solid var(--brand-border, #ECECEC);
+}
+
+@media (max-width: 48rem) {
+  .support-case__header,
+  .support-case__footer {
+    padding: var(--brand-space-4, 16px);
+  }
+
+  .support-case__title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .support-case__footer {
+    justify-content: center;
+    gap: var(--brand-space-3, 12px);
+  }
+}
